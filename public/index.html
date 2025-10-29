@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LiveKit Transcribe - Deepgram nova-3</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%235B8DEF'/><path d='M8 12L16 8L24 12V20L16 24L8 20V12Z' stroke='white' stroke-width='2' stroke-linejoin='round'/></svg>">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="32" height="32" rx="8" fill="#5B8DEF"/>
+                    <path d="M8 12L16 8L24 12V20L16 24L8 20V12Z" stroke="white" stroke-width="2" stroke-linejoin="round"/>
+                </svg>
+                <h1>LiveKit Transcribe</h1>
+            </div>
+            <div class="badge">
+                <span class="badge-text">Powered by Deepgram nova-3</span>
+            </div>
+        </header>
+
+        <!-- Connection Form -->
+        <div class="card" id="connection-card">
+            <h2>Join Transcription Room</h2>
+            <form id="join-form">
+                <div class="form-group">
+                    <label for="room-name">Room Name</label>
+                    <input 
+                        type="text" 
+                        id="room-name" 
+                        placeholder="Enter room name" 
+                        value="transcription-demo"
+                        required
+                    >
+                </div>
+                <div class="form-group">
+                    <label for="participant-name">Your Name</label>
+                    <input 
+                        type="text" 
+                        id="participant-name" 
+                        placeholder="Enter your name"
+                        required
+                    >
+                </div>
+                <button type="submit" class="btn btn-primary" id="join-btn">
+                    Join Room
+                </button>
+            </form>
+        </div>
+
+        <!-- Room View (hidden initially) -->
+        <div class="room-view" id="room-view" style="display: none;">
+            <!-- Status Bar -->
+            <div class="status-bar">
+                <div class="status-item">
+                    <div class="status-indicator" id="connection-status"></div>
+                    <span id="status-text">Connecting...</span>
+                </div>
+                <div class="status-item">
+                    <span id="room-info"></span>
+                </div>
+                <button class="btn btn-danger btn-sm" id="leave-btn">Leave Room</button>
+            </div>
+
+            <!-- Audio Controls -->
+            <div class="card">
+                <div class="audio-controls">
+                    <button class="btn btn-primary" id="toggle-mic" disabled>
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+                            <path d="M10 12.5a2.5 2.5 0 002.5-2.5V5a2.5 2.5 0 00-5 0v5A2.5 2.5 0 0010 12.5z"/>
+                            <path d="M6.5 10a.5.5 0 00-1 0 4.5 4.5 0 009 0 .5.5 0 00-1 0 3.5 3.5 0 01-7 0z"/>
+                            <path d="M10 14v3m-2.5 0h5"/>
+                        </svg>
+                        Unmute
+                    </button>
+                    <div class="volume-indicator">
+                        <div class="volume-bar" id="volume-bar"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Participants -->
+            <div class="card">
+                <h3>Participants</h3>
+                <div class="participants-list" id="participants-list">
+                    <div class="placeholder">No participants yet</div>
+                </div>
+            </div>
+
+            <!-- Transcription -->
+            <div class="card transcription-card">
+                <div class="transcription-header">
+                    <h3>Live Transcription</h3>
+                    <div class="transcription-controls">
+                        <span class="word-count" id="word-count">0 words</span>
+                        <button class="btn btn-sm" id="clear-transcript">Clear</button>
+                        <button class="btn btn-sm" id="download-transcript">Download</button>
+                    </div>
+                </div>
+                <div class="transcription-container" id="transcription-container">
+                    <div class="placeholder">Transcription will appear here...</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- LiveKit Client SDK - Use latest version with text stream support -->
+    <script src="https://cdn.jsdelivr.net/npm/livekit-client@latest/dist/livekit-client.umd.min.js" crossorigin></script>
+    <!-- App JavaScript -->
+    <script src="app.js"></script>
+    
+    <script>
+        // Debug: Check if LiveKit loaded
+        if (typeof LivekitClient === 'undefined') {
+            console.error('❌ LiveKit Client SDK failed to load!');
+            console.error('Please check your internet connection');
+            alert('Error: LiveKit Client SDK failed to load. Please check your internet connection and refresh the page.');
+        } else {
+            console.log('✅ LiveKit Client SDK loaded successfully (v' + LivekitClient.version + ')');
+        }
+        
+        // Unregister any existing service workers (they can cause issues)
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.getRegistrations().then(function(registrations) {
+                for(let registration of registrations) {
+                    registration.unregister().then(function(success) {
+                        if (success) {
+                            console.log('✅ Unregistered old service worker');
+                        }
+                    });
+                }
+            });
+        }
+    </script>
+</body>
+</html>
+

@@ -1,0 +1,21 @@
+[project]
+name = "livekit-transcribe"
+version = "0.1.0"
+description = "LiveKit transcription agent using Deepgram nova-3 STT model"
+requires-python = ">=3.9"
+dependencies = [
+    "livekit-agents>=0.8.0",
+    "livekit-plugins-deepgram",
+    "livekit-plugins-silero",
+    "python-dotenv",
+]
+
+[build-system]
+requires = ["setuptools>=45", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["*"]
+
+
